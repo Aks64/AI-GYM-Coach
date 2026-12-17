@@ -1,297 +1,209 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI Real-Time Gym Coach powered by MediaPipe Pose Detection, WebRTC and live voice feedback.">
-    <title>AI Gym Coach | Smart Fitness Training</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Real-Time Gym Coach</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="grid-overlay" aria-hidden="true"></div>
 
-<body>
-
-<header class="navbar">
-    <a href="#" class="logo">
-        <span class="logo-icon">⚡</span>
-        FIT<span>VISION</span>
-    </a>
-
-    <nav>
-        <a href="#features">Features</a>
-        <a href="#technology">Technology</a>
+    <header class="nav">
+      <a href="#hero" class="nav-logo">
+        <span class="bracket">(</span>AI GYM COACH<span class="bracket">)</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pipeline">Pipeline</a>
         <a href="#exercises">Exercises</a>
-        <a href="#about">About</a>
-    </nav>
+        <a href="#contact">Connect</a>
+      </nav>
+    </header>
 
-    <a href="https://github.com/Aks64/AI-GYM-Coach"
-       target="_blank" class="nav-btn">GitHub ↗</a>
-</header>
-
-<main>
-
-<section class="hero">
-    <div class="hero-content">
-        <div class="eyebrow">
-            <span class="live-dot"></span>
-            AI POWERED FITNESS TECHNOLOGY
+    <main>
+      <section class="hero" id="hero">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>MEDIAPIPE POSE · WEBRTC · GROQ VOICE COACH</span>
         </div>
 
-        <h1>
-            Train Smarter.<br>
-            Move <span>Better.</span><br>
-            Get Stronger.
+        <h1 class="hero-title">
+          <span class="title-top">REAL-TIME</span>
+          <span class="title-main">AI GYM<br /><em>COACH</em></span>
         </h1>
 
-        <p>
-            Your personal AI Gym Coach that tracks body posture,
-            counts repetitions and provides real-time voice feedback
-            using computer vision and artificial intelligence.
+        <p class="hero-sub">
+          Live joint-angle tracking, automatic rep and set counting, and spoken
+          form corrections straight from your webcam.
         </p>
 
-        <div class="hero-buttons">
-            <a href="#exercises" class="primary-btn">Explore Exercises ↗</a>
-            <a href="https://github.com/Aks64/AI-GYM-Coach"
-               target="_blank" class="secondary-btn">View Source Code</a>
+        <div class="cta-row">
+          <a
+            href="https://streamlit.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            <span>Launch Coach</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3 8H13M13 8L9 4M13 8L9 12"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="#exercises" class="btn-ghost">EXPLORE MOVEMENTS</a>
         </div>
 
-        <div class="hero-stats">
-            <div>
-                <h3>33</h3>
-                <p>Pose Landmarks</p>
-            </div>
-            <div>
-                <h3>05</h3>
-                <p>Exercise Modes</p>
-            </div>
-            <div>
-                <h3>LIVE</h3>
-                <p>Voice Feedback</p>
-            </div>
+        <div class="metrics-strip">
+          <div class="metric">
+            <span class="metric-val">33</span>
+            <span class="metric-label">Body Landmarks</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <span class="metric-val">05</span>
+            <span class="metric-label">Tracked Lifts</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric">
+            <span class="metric-val">LIVE</span>
+            <span class="metric-label">Voice Feedback</span>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <div class="hero-visual">
-        <div class="visual-glow"></div>
-        <div class="visual-card">
-            <div class="visual-top">
-                <span><span class="live-dot"></span> POSE DETECTION</span>
-                <span class="status">ACTIVE CONCEPT</span>
-            </div>
-
-            <div class="body-visual">
-                <svg viewBox="0 0 300 380" class="pose-svg">
-                    <!-- Stylized pose illustration -->
-                    <g fill="none" stroke="#b7ff5a"
-                       stroke-width="4" stroke-linecap="round"
-                       stroke-linejoin="round">
-                        <path d="M150 65 L150 135"/>
-                        <path d="M150 135 L105 180 L85 245"/>
-                        <path d="M150 135 L195 180 L215 245"/>
-                        <path d="M150 135 L125 220 L120 310"/>
-                        <path d="M150 135 L175 220 L180 310"/>
-                        <path d="M120 310 L95 340"/>
-                        <path d="M180 310 L205 340"/>
-                    </g>
-                    <g fill="#b7ff5a">
-                        <circle cx="150" cy="42" r="18"/>
-                        <circle cx="150" cy="135" r="6"/>
-                        <circle cx="105" cy="180" r="6"/>
-                        <circle cx="85" cy="245" r="6"/>
-                        <circle cx="195" cy="180" r="6"/>
-                        <circle cx="215" cy="245" r="6"/>
-                        <circle cx="125" cy="220" r="6"/>
-                        <circle cx="175" cy="220" r="6"/>
-                        <circle cx="120" cy="310" r="6"/>
-                        <circle cx="180" cy="310" r="6"/>
-                    </g>
-                </svg>
-            </div>
-
-            <div class="visual-bottom">
-                <div>
-                    <span class="small-label">AI ENGINE</span>
-                    <h3>MediaPipe Pose</h3>
-                </div>
-                <span class="ai-tag">33 LANDMARKS</span>
-            </div>
+      <section class="section" id="pipeline">
+        <div class="section-header">
+          <span class="section-tag">// ARCHITECTURE</span>
+          <h2 class="section-title">Precision tracking.<br /><em>Zero hardware.</em></h2>
         </div>
 
-        <div class="floating-tag tag-one">⚡ AI Rep Counting</div>
-        <div class="floating-tag tag-two">🎙 Live Voice Feedback</div>
-    </div>
-</section>
+        <div class="hud-grid">
+          <article class="hud-card">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-line" aria-hidden="true"></div>
+            <span class="card-index">01 · VISION</span>
+            <h3>WebRTC + MediaPipe</h3>
+            <p>
+              Streams camera frames in real time and extracts 3D body landmarks
+              with <code>pose_landmarker_full</code>.
+            </p>
+          </article>
 
-<section class="tech-strip" id="technology">
-    <p>POWERED BY MODERN TECHNOLOGY</p>
-    <div class="tech-items">
-        <span>MediaPipe</span>
-        <span>WebRTC</span>
-        <span>Python</span>
-        <span>Computer Vision</span>
-        <span>Streamlit</span>
-    </div>
-</section>
+          <article class="hud-card">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-line" aria-hidden="true"></div>
+            <span class="card-index">02 · COACHING</span>
+            <h3>LLM + Spoken Cues</h3>
+            <p>
+              Detects form issues, set completions, and workout milestones, then
+              speaks concise cues through text-to-speech.
+            </p>
+          </article>
 
-<section class="section" id="features">
-    <div class="section-heading">
-        <span class="eyebrow">WHY FITVISION?</span>
-        <h2>Your Personal <span>AI Trainer</span></h2>
-        <p>Intelligent workout assistance designed to improve
-           your training experience.</p>
-    </div>
+          <article class="hud-card">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="scan-line" aria-hidden="true"></div>
+            <span class="card-index">03 · PERSISTENCE</span>
+            <h3>SQLite Session Logs</h3>
+            <p>
+              Saves completed reps, sets, and elapsed time per user and
+              aggregates daily workout totals automatically.
+            </p>
+          </article>
+        </div>
+      </section>
 
-    <div class="feature-grid">
-        <article class="feature-card">
-            <div class="feature-icon">🧠</div>
-            <h3>AI Pose Detection</h3>
-            <p>Detects 33 body landmarks using MediaPipe Pose
-               to understand body position and movement.</p>
-        </article>
+      <section class="section" id="exercises">
+        <div class="section-header">
+          <span class="section-tag">// BIOMECHANICS</span>
+          <h2 class="section-title">Five movements.<br /><em>Every angle checked.</em></h2>
+        </div>
 
-        <article class="feature-card">
-            <div class="feature-icon">📹</div>
-            <h3>Real-Time Tracking</h3>
-            <p>Processes live camera input through a WebRTC-based
-               video workflow for workout monitoring.</p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">🎙️</div>
-            <h3>Live Voice Feedback</h3>
-            <p>Provides spoken exercise guidance and feedback
-               during your workout.</p>
-        </article>
-
-        <article class="feature-card">
-            <div class="feature-icon">📊</div>
-            <h3>Smart Rep Counting</h3>
-            <p>Uses body landmark positions and exercise
-               movement logic to track repetitions.</p>
-        </article>
-    </div>
-</section>
-
-<section class="section exercises-section" id="exercises">
-    <div class="section-heading">
-        <span class="eyebrow">TRAIN WITH INTELLIGENCE</span>
-        <h2>Explore <span>Exercises</span></h2>
-        <p>Five exercise modes supported by pose landmark analysis.</p>
-    </div>
-
-    <div class="exercise-grid">
-
-        <article class="exercise-card">
-            <div class="exercise-number">01</div>
-            <div class="exercise-icon">🏋️</div>
+        <div class="exercise-grid">
+          <article class="exercise-card">
+            <span class="exercise-code">EX-01</span>
             <h3>Squats</h3>
-            <p>Lower-body movement and knee/hip position tracking.</p>
-            <span class="exercise-tag">LEG TRAINING</span>
-        </article>
+            <p>Knee angle, back angle, and live squat depth status.</p>
+          </article>
 
-        <article class="exercise-card">
-            <div class="exercise-number">02</div>
-            <div class="exercise-icon">💪</div>
+          <article class="exercise-card">
+            <span class="exercise-code">EX-02</span>
             <h3>Push-ups</h3>
-            <p>Upper-body movement and body alignment tracking.</p>
-            <span class="exercise-tag">UPPER BODY</span>
-        </article>
+            <p>Elbow angle, body alignment, and hip sagging or piking checks.</p>
+          </article>
 
-        <article class="exercise-card">
-            <div class="exercise-number">03</div>
-            <div class="exercise-icon">🦵</div>
-            <h3>Lunges</h3>
-            <p>Leg movement and lower-body position monitoring.</p>
-            <span class="exercise-tag">LEG TRAINING</span>
-        </article>
+          <article class="exercise-card">
+            <span class="exercise-code">EX-03</span>
+            <h3>Biceps Curls (Dumbbell)</h3>
+            <p>Elbow angle, shoulder stability, and torso swing detection.</p>
+          </article>
 
-        <article class="exercise-card">
-            <div class="exercise-number">04</div>
-            <div class="exercise-icon">🏋️‍♂️</div>
+          <article class="exercise-card">
+            <span class="exercise-code">EX-04</span>
             <h3>Shoulder Press</h3>
-            <p>Shoulder and arm movement analysis during training.</p>
-            <span class="exercise-tag">SHOULDER TRAINING</span>
-        </article>
+            <p>Elbow angle, overhead arm extension, and lower-back arch status.</p>
+          </article>
 
-        <article class="exercise-card">
-            <div class="exercise-number">05</div>
-            <div class="exercise-icon">🔥</div>
-            <h3>Dumbbell Curls</h3>
-            <p>Arm movement and elbow-angle tracking.</p>
-            <span class="exercise-tag">ARM TRAINING</span>
-        </article>
-
-    </div>
-</section>
-
-<section class="workflow-section">
-    <div class="workflow-content">
-        <span class="eyebrow">HOW IT WORKS</span>
-        <h2>From Camera to <span>Intelligence</span></h2>
-        <p>Computer vision transforms your movements into
-           meaningful workout feedback.</p>
-    </div>
-
-    <div class="workflow-grid">
-        <div class="workflow-step">
-            <span>01</span>
-            <h3>Camera Input</h3>
-            <p>Capture live workout video.</p>
+          <article class="exercise-card">
+            <span class="exercise-code">EX-05</span>
+            <h3>Lunges</h3>
+            <p>Front knee angle, torso uprightness, and balance status.</p>
+          </article>
         </div>
-        <div class="workflow-step">
-            <span>02</span>
-            <h3>Pose Estimation</h3>
-            <p>Identify 33 body landmarks.</p>
-        </div>
-        <div class="workflow-step">
-            <span>03</span>
-            <h3>Movement Analysis</h3>
-            <p>Analyze body positions and angles.</p>
-        </div>
-        <div class="workflow-step">
-            <span>04</span>
-            <h3>Live Feedback</h3>
-            <p>Provide rep counts and voice guidance.</p>
-        </div>
-    </div>
-</section>
+      </section>
 
-<section class="about-section" id="about">
-    <div class="about-card">
-        <span class="eyebrow">THE PROJECT</span>
-        <h2>Fitness meets <span>Artificial Intelligence.</span></h2>
-        <p>
-            AI Real-Time Gym Coach combines computer vision,
-            pose estimation and real-time communication to
-            create an intelligent workout assistance system.
-            It aims to make fitness training more interactive
-            and accessible.
+      <section class="section contact" id="contact">
+        <span class="section-tag">// CONNECT</span>
+        <h2 class="section-title">Built for training.<br /><em>Powered by vision.</em></h2>
+        <p class="contact-desc">
+          Explore the source code, follow updates, or get in touch regarding ML
+          and computer vision projects.
         </p>
 
-        <div class="about-buttons">
-            <a href="https://github.com/Aks64/AI-GYM-Coach"
-               target="_blank" class="primary-btn">Explore GitHub ↗</a>
-
-            <a href="mailto:7752amansingh@gmail.com"
-               class="secondary-btn">Contact Me ↗</a>
+        <div class="social-row">
+          <a
+            href="https://github.com/Aks64/AI-GYM-Coach"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+          >
+            LinkedIn
+          </a>
+          <a href="mailto:7752amansingh@gmail.com" class="social-btn">Email</a>
         </div>
-    </div>
-</section>
+      </section>
+    </main>
 
-</main>
-
-<footer>
-    <a href="#" class="logo">⚡ FIT<span>VISION</span></a>
-    <p>AI Real-Time Gym Coach | Built with Computer Vision</p>
-    <div class="footer-links">
-        <a href="https://github.com/Aks64/AI-GYM-Coach"
-           target="_blank">GitHub</a>
-        <a href="mailto:7752amansingh@gmail.com">Email</a>
-    </div>
-    <p class="copyright">© 2026 AI Gym Coach. All rights reserved.</p>
-</footer>
-
-</body>
+    <footer class="footer">
+      <span>© 2026 AI Real-Time Gym Coach</span>
+    </footer>
+  </body>
 </html>
